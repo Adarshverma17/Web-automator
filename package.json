@@ -1,0 +1,28 @@
+{
+  "name": "automation-tool",
+  "version": "2.0.0",
+  "description": "Multi-app automation tool for Jira, Confluence, and more",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node index.js",
+    "start": "node index.js",
+    "capture": "node scripts/capture.js",
+    "convert": "node scripts/convert.js"
+  },
+  "keywords": [
+    "automation",
+    "playwright",
+    "jira",
+    "confluence"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "inquirer": "^13.2.0",
+    "install": "^0.13.0",
+    "js-yaml": "^4.1.0",
+    "playwright": "^1.41.0"
+  }
+}

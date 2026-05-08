@@ -1,0 +1,96 @@
+playbook:
+  id: "yt-2026-02-19T11-18-26"
+  name: "yt"
+  app: "youtube"
+  version: "1.0"
+  description: "Automation for youtube with capture id yt-2026-02-19T11-18-26"
+base_url: "https://www.youtube.com"
+inputs:
+  - name: "SEARCH_QUERY"
+    prompt: "Enter search_query:"
+    required: false
+    validation:
+      min_length: 1
+steps:
+  - id: "step-1"
+    name: "Navigate to youtube"
+    action: "navigate"
+    target: "/"
+    wait_for: "networkidle"
+    timeout: 15000
+  - id: "step-2"
+    name: "Wait for page to load (7702ms)"
+    action: "wait"
+    duration: 7702
+  - id: "step-3"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "[name=\"search_query\"]"
+      fallback_1: "input[name=\"search_query\"][role=\"combobox\"]"
+      fallback_2: "tagName: input, name=\"search_query\", role=\"combobox\", type=\"text\", placeholder=\"Search\""
+      fallback_3: "input[name=\"search_query\"]"
+      fallback_xpath: "(//input[@name=\"search_query\" and @role=\"combobox\" and @type=\"text\" and @placeholder=\"Search\"])[1]"
+    timeout: 15000
+  - id: "step-4"
+    name: "Fill search_query"
+    action: "fill"
+    selectors:
+      primary: "[name=\"search_query\"]"
+      fallback_1: "input[name=\"search_query\"][role=\"combobox\"]"
+      fallback_2: "tagName: input, name=\"search_query\", role=\"combobox\", type=\"text\", placeholder=\"Search\""
+      fallback_3: "input[name=\"search_query\"]"
+      fallback_xpath: "(//input[@name=\"search_query\" and @role=\"combobox\" and @type=\"text\" and @placeholder=\"Search\"])[1]"
+    value: "{{SEARCH_QUERY}}"
+    timeout: 10000
+  - id: "step-5"
+    name: "Hover over Try searching to get started"
+    action: "hover"
+    selectors:
+      primary: "#contents"
+      fallback_1: "div[id=\"contents\"]:has-text(\"Try searching to get started\")"
+      fallback_2: "tagName: div, id=\"contents\", text=\"Try searching to get started\""
+      fallback_3: "div:has-text(\"Try searching to get started\")"
+      fallback_xpath: "(//div[@id=\"contents\" and contains(text(), \"Try searching to get started\")])[1]"
+    timeout: 10000
+  - id: "step-6"
+    name: "Click button"
+    action: "click"
+    selectors:
+      primary: "[aria-label=\"Search\"]"
+      fallback_1: "button[aria-label=\"Search\"][type=\"submit\"]"
+      fallback_2: "tagName: button, aria-label=\"Search\", type=\"submit\", title=\"Search\""
+      fallback_3: "button"
+      fallback_xpath: "(//button[@aria-label=\"Search\" and @type=\"submit\" and @title=\"Search\"])[1]"
+    timeout: 15000
+  - id: "step-7"
+    name: "Wait for page to load (9ms)"
+    action: "wait"
+    duration: 9
+  - id: "step-8"
+    name: "Hover over Beyoncé\n  \n  \n  \n    Beyoncé"
+    action: "hover"
+    selectors:
+      primary: "#channel-info"
+      fallback_1: "div[id=\"channel-info\"]:has-text(\"Beyoncé\n  \n  \n  \n    Beyoncé\")"
+      fallback_2: "tagName: div, id=\"channel-info\", text=\"Beyoncé\n  \n  \n  \n    Beyoncé\""
+      fallback_3: "div:has-text(\"Beyoncé\n  \n  \n  \n    Beyoncé\")"
+      fallback_xpath: "(//div[@id=\"channel-info\" and contains(text(), \"Beyoncé\n  \n  \n  \n    Beyoncé\")])[1]"
+    timeout: 10000
+  - id: "step-9"
+    name: "Click 6:07\n    6:07\n  Now playing"
+    action: "click"
+    selectors:
+      primary: "#thumbnail"
+      fallback_1: "a[id=\"thumbnail\"]:has-text(\"6:07\n    6:07\n  Now playing\")"
+      fallback_2: "tagName: a, id=\"thumbnail\", text=\"6:07\n    6:07\n  Now playing\", href^=\"/watch\""
+      fallback_3: "a:has-text(\"6:07\n    6:07\n  Now playing\")"
+      fallback_xpath: "(//a[@id=\"thumbnail\" and contains(text(), \"6:07\n    6:07\n  Now playing\") and starts-with(@href, \"/watch\")])[1]"
+    timeout: 15000
+  - id: "step-10"
+    name: "Wait for page to load (8ms)"
+    action: "wait"
+    duration: 8
+evidence:
+  types:
+    - "screenshot"

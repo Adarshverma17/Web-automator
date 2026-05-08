@@ -1,0 +1,334 @@
+playbook:
+  id: "workday-t2-2026-02-19T11-27-27"
+  name: "workday-t2"
+  app: "workday"
+  version: "1.0"
+  description: "Automation for workday with capture id workday-t2-2026-02-19T11-27-27"
+base_url: "https://wd5.myworkday.com/qualys/d/home.htmld"
+inputs:
+  - name: "CREDENTIALS_PASSCODE"
+    prompt: "Enter password:"
+    required: false
+    validation:
+      min_length: 1
+steps:
+  - id: "step-1"
+    name: "Navigate to workday"
+    action: "navigate"
+    target: "/"
+    wait_for: "networkidle"
+    timeout: 15000
+  - id: "step-2"
+    name: "Wait for page to load (9710ms)"
+    action: "wait"
+    duration: 9710
+  - id: "step-3"
+    name: "Click Verifying your identityCancel "
+    action: "click"
+    selectors:
+      primary: "text=Verifying your identityCancel and take me to sign"
+      fallback_1: "div:has-text(\"Verifying your identityCancel and take me to sign\")"
+      fallback_2: "tagName: div, text=\"Verifying your identityCancel and take me to sign\""
+      fallback_3: "div:has-text(\"Verifying your identityCancel and take me to sign\")"
+      fallback_xpath: "(//div[contains(text(), \"Verifying your identityCancel and take me to sign\")])[1]"
+    timeout: 15000
+  - id: "step-4"
+    name: "Click Select"
+    action: "click"
+    selectors:
+      primary: "text=Select"
+      fallback_1: "a:has-text(\"Select\")[aria-label=\"Select Password.\"]"
+      fallback_2: "tagName: a, text=\"Select\", aria-label=\"Select Password.\", href^=\"/app/workday/exk1g3szb44CQoVt30h8/sso/saml\""
+      fallback_3: "a:has-text(\"Select\")"
+      fallback_xpath: "(//a[contains(text(), \"Select\") and @aria-label=\"Select Password.\" and starts-with(@href, \"/app/workday/exk1g3szb44CQoVt30h8/sso/saml\")])[1]"
+    timeout: 15000
+  - id: "step-5"
+    name: "Click Verify it's you with a securit"
+    action: "click"
+    selectors:
+      primary: "text=Verify it's you with a security methodsubkumar@qua"
+      fallback_1: "div:has-text(\"Verify it's you with a security methodsubkumar@qua\")"
+      fallback_2: "tagName: div, text=\"Verify it's you with a security methodsubkumar@qua\""
+      fallback_3: "div:has-text(\"Verify it's you with a security methodsubkumar@qua\")"
+      fallback_xpath: "(//div[contains(text(), \"Verify it's you with a security methodsubkumar@qua\")])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-6"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "#input72"
+      fallback_1: "input[id=\"input72\"][name=\"credentials.passcode\"]"
+      fallback_2: "tagName: input, id=\"input72\", name=\"credentials.passcode\", type=\"password\""
+      fallback_3: "input[name=\"credentials.passcode\"]"
+      fallback_xpath: "(//input[@id=\"input72\" and @name=\"credentials.passcode\" and @type=\"password\"])[1]"
+    timeout: 15000
+  - id: "step-7"
+    name: "Fill credentials.passcode"
+    action: "fill"
+    selectors:
+      primary: "#input72"
+      fallback_1: "input[id=\"input72\"][name=\"credentials.passcode\"]"
+      fallback_2: "tagName: input, id=\"input72\", name=\"credentials.passcode\", type=\"password\""
+      fallback_3: "input[name=\"credentials.passcode\"]"
+      fallback_xpath: "(//input[@id=\"input72\" and @name=\"credentials.passcode\" and @type=\"password\"])[1]"
+    value: "{{CREDENTIALS_PASSCODE}}"
+    timeout: 10000
+  - id: "step-8"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "input[type=\"submit\"]"
+      fallback_1: "input[type=\"submit\"]"
+      fallback_2: "tagName: input, type=\"submit\""
+      fallback_3: "input"
+      fallback_xpath: "(//input[@type=\"submit\"])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-9"
+    name: "Click Verify with your passwordsubku"
+    action: "click"
+    selectors:
+      primary: "text=Verify with your passwordsubkumar@qualys.comPasswo"
+      fallback_1: "div:has-text(\"Verify with your passwordsubkumar@qualys.comPasswo\")"
+      fallback_2: "tagName: div, text=\"Verify with your passwordsubkumar@qualys.comPasswo\""
+      fallback_3: "div:has-text(\"Verify with your passwordsubkumar@qualys.comPasswo\")"
+      fallback_xpath: "(//div[contains(text(), \"Verify with your passwordsubkumar@qualys.comPasswo\")])[1]"
+    timeout: 15000
+  - id: "step-10"
+    name: "Wait for page to load (2419ms)"
+    action: "wait"
+    duration: 2419
+  - id: "step-11"
+    name: "Hover over element"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"pex-home-banner\"]"
+      fallback_1: "div[data-automation-id=\"pex-home-banner\"]"
+      fallback_2: "tagName: div, data-automation-id=\"pex-home-banner\""
+      fallback_3: "div"
+      fallback_xpath: "(//div[@data-automation-id=\"pex-home-banner\"])[1]"
+    timeout: 10000
+  - id: "step-12"
+    name: "Hover over Good Afternoon, Subham KumarIt"
+    action: "hover"
+    selectors:
+      primary: "#mainContent"
+      fallback_1: "div[id=\"mainContent\"][data-automation-id=\"pex-home-body\"]"
+      fallback_2: "tagName: div, id=\"mainContent\", data-automation-id=\"pex-home-body\", text=\"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\", role=\"main\""
+      fallback_3: "div:has-text(\"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\")"
+      fallback_xpath: "(//div[@id=\"mainContent\" and @data-automation-id=\"pex-home-body\" and contains(text(), \"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\") and @role=\"main\"])[1]"
+    timeout: 10000
+  - id: "step-13"
+    name: "Hover over Good Afternoon, Subham Kumar"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"pex-home-left-column\"]"
+      fallback_1: "div[data-automation-id=\"pex-home-left-column\"]:has-text(\"Good Afternoon, Subham Kumar\")"
+      fallback_2: "tagName: div, data-automation-id=\"pex-home-left-column\", text=\"Good Afternoon, Subham Kumar\""
+      fallback_3: "div:has-text(\"Good Afternoon, Subham Kumar\")"
+      fallback_xpath: "(//div[@data-automation-id=\"pex-home-left-column\" and contains(text(), \"Good Afternoon, Subham Kumar\")])[1]"
+    timeout: 10000
+  - id: "step-14"
+    name: "Hover over Here's where you'll get update"
+    action: "hover"
+    selectors:
+      primary: "text=Here's where you'll get updates on your active ite"
+      fallback_1: "div:has-text(\"Here's where you'll get updates on your active ite\")"
+      fallback_2: "tagName: div, text=\"Here's where you'll get updates on your active ite\""
+      fallback_3: "div:has-text(\"Here's where you'll get updates on your active ite\")"
+      fallback_xpath: "(//div[contains(text(), \"Here's where you'll get updates on your active ite\")])[1]"
+    timeout: 10000
+  - id: "step-15"
+    name: "Hover over Good Afternoon, Subham KumarIt"
+    action: "hover"
+    selectors:
+      primary: "text=Good Afternoon, Subham KumarIt's Thursday, 19 Febr"
+      fallback_1: "div:has-text(\"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\")"
+      fallback_2: "tagName: div, text=\"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\""
+      fallback_3: "div:has-text(\"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\")"
+      fallback_xpath: "(//div[contains(text(), \"Good Afternoon, Subham KumarIt's Thursday, 19 Febr\")])[1]"
+    timeout: 10000
+  - id: "step-16"
+    name: "Hover over HomeOrganizationPersonalSaved"
+    action: "hover"
+    selectors:
+      primary: "#persistentNavigationSidebar"
+      fallback_1: "nav[id=\"persistentNavigationSidebar\"][aria-label=\"Workday Global Navigation\"]"
+      fallback_2: "tagName: nav, id=\"persistentNavigationSidebar\", aria-label=\"Workday Global Navigation\""
+      fallback_3: "nav"
+      fallback_xpath: "(//nav[@id=\"persistentNavigationSidebar\" and @aria-label=\"Workday Global Navigation\"])[1]"
+    timeout: 10000
+  - id: "step-17"
+    name: "Click button"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsButton\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavSettingsButton\"][aria-label=\"Customize\"]"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavSettingsButton\", aria-label=\"Customize\", type=\"button\""
+      fallback_3: "button"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavSettingsButton\" and @aria-label=\"Customize\" and @type=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-18"
+    name: "Hover over Navigation PreferenceIf the si"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsContentContainer\"]"
+      fallback_1: "div[data-automation-id=\"persistentNavSettingsContentContainer\"]:has-text(\"Navigation PreferenceIf the sidebar is hidden, the\")"
+      fallback_2: "tagName: div, data-automation-id=\"persistentNavSettingsContentContainer\", text=\"Navigation PreferenceIf the sidebar is hidden, the\""
+      fallback_3: "div:has-text(\"Navigation PreferenceIf the sidebar is hidden, the\")"
+      fallback_xpath: "(//div[@data-automation-id=\"persistentNavSettingsContentContainer\" and contains(text(), \"Navigation PreferenceIf the sidebar is hidden, the\")])[1]"
+    timeout: 10000
+  - id: "step-19"
+    name: "Hover over Home"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavEditableItem\"]"
+      fallback_1: "li[data-automation-id=\"persistentNavEditableItem\"]:has-text(\"Home\")"
+      fallback_2: "tagName: li, data-automation-id=\"persistentNavEditableItem\", text=\"Home\""
+      fallback_3: "li:has-text(\"Home\")"
+      fallback_xpath: "(//li[@data-automation-id=\"persistentNavEditableItem\" and contains(text(), \"Home\")])[1]"
+    timeout: 10000
+  - id: "step-20"
+    name: "Click Add Menu Items"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"globalNavAddApps\"]"
+      fallback_1: "button[data-automation-id=\"globalNavAddApps\"]:has-text(\"Add Menu Items\")"
+      fallback_2: "tagName: button, data-automation-id=\"globalNavAddApps\", text=\"Add Menu Items\", type=\"button\""
+      fallback_3: "button:has-text(\"Add Menu Items\")"
+      fallback_xpath: "(//button[@data-automation-id=\"globalNavAddApps\" and contains(text(), \"Add Menu Items\") and @type=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-21"
+    name: "Hover over View More"
+    action: "hover"
+    selectors:
+      primary: "text=View More"
+      fallback_1: "li:has-text(\"View More\")"
+      fallback_2: "tagName: li, text=\"View More\""
+      fallback_3: "li:has-text(\"View More\")"
+      fallback_xpath: "(//li[contains(text(), \"View More\")])[1]"
+    timeout: 10000
+  - id: "step-22"
+    name: "Click View More"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"globalNavViewMoreButton\"]"
+      fallback_1: "button[data-automation-id=\"globalNavViewMoreButton\"]:has-text(\"View More\")"
+      fallback_2: "tagName: button, data-automation-id=\"globalNavViewMoreButton\", text=\"View More\", type=\"button\", title=\"View More\""
+      fallback_3: "button:has-text(\"View More\")"
+      fallback_xpath: "(//button[@data-automation-id=\"globalNavViewMoreButton\" and contains(text(), \"View More\") and @type=\"button\" and @title=\"View More\"])[1]"
+    timeout: 15000
+  - id: "step-23"
+    name: "Hover over Organizations I Belong ToCost "
+    action: "hover"
+    selectors:
+      primary: "#l6m32v"
+      fallback_1: "div[id=\"l6m32v\"]:has-text(\"Organizations I Belong ToCost CentersDriveCorporat\")"
+      fallback_2: "tagName: div, id=\"l6m32v\", text=\"Organizations I Belong ToCost CentersDriveCorporat\""
+      fallback_3: "div:has-text(\"Organizations I Belong ToCost CentersDriveCorporat\")"
+      fallback_xpath: "(//div[@id=\"l6m32v\" and contains(text(), \"Organizations I Belong ToCost CentersDriveCorporat\")])[1]"
+    timeout: 10000
+  - id: "step-24"
+    name: "Click button"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsSelectApp\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavSettingsSelectApp\"][aria-label=\"Add Drive to Organization\"]"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavSettingsSelectApp\", aria-label=\"Add Drive to Organization\", type=\"button\""
+      fallback_3: "button"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavSettingsSelectApp\" and @aria-label=\"Add Drive to Organization\" and @type=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-25"
+    name: "Hover over element"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsDeselectApp\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavSettingsDeselectApp\"][aria-label=\"Remove Drive\"]"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavSettingsDeselectApp\", aria-label=\"Remove Drive\", type=\"button\""
+      fallback_3: "button"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavSettingsDeselectApp\" and @aria-label=\"Remove Drive\" and @type=\"button\"])[1]"
+    timeout: 10000
+  - id: "step-26"
+    name: "Hover over View Less"
+    action: "hover"
+    selectors:
+      primary: "text=View Less"
+      fallback_1: "li:has-text(\"View Less\")"
+      fallback_2: "tagName: li, text=\"View Less\""
+      fallback_3: "li:has-text(\"View Less\")"
+      fallback_xpath: "(//li[contains(text(), \"View Less\")])[1]"
+    timeout: 10000
+  - id: "step-27"
+    name: "Click Add Item"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsSaveButton\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavSettingsSaveButton\"]:has-text(\"Add Item\")"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavSettingsSaveButton\", text=\"Add Item\", type=\"button\""
+      fallback_3: "button:has-text(\"Add Item\")"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavSettingsSaveButton\" and contains(text(), \"Add Item\") and @type=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-28"
+    name: "Hover over Requests"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavEditableItem\"]"
+      fallback_1: "li[data-automation-id=\"persistentNavEditableItem\"]:has-text(\"Requests\")"
+      fallback_2: "tagName: li, data-automation-id=\"persistentNavEditableItem\", text=\"Requests\""
+      fallback_3: "li:has-text(\"Requests\")"
+      fallback_xpath: "(//li[@data-automation-id=\"persistentNavEditableItem\" and contains(text(), \"Requests\")])[1]"
+    timeout: 10000
+  - id: "step-29"
+    name: "Hover over Save Changes"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsSaveButton\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavSettingsSaveButton\"]:has-text(\"Save Changes\")"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavSettingsSaveButton\", text=\"Save Changes\", type=\"button\""
+      fallback_3: "button:has-text(\"Save Changes\")"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavSettingsSaveButton\" and contains(text(), \"Save Changes\") and @type=\"button\"])[1]"
+    timeout: 10000
+  - id: "step-30"
+    name: "Click Cancel"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavSettingsCancelButton\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavSettingsCancelButton\"]:has-text(\"Cancel\")"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavSettingsCancelButton\", text=\"Cancel\", type=\"button\""
+      fallback_3: "button:has-text(\"Cancel\")"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavSettingsCancelButton\" and contains(text(), \"Cancel\") and @type=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-31"
+    name: "Click Discard Changes"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"persistentNavDiscardChangesModalConfirmButton\"]"
+      fallback_1: "button[data-automation-id=\"persistentNavDiscardChangesModalConfirmButton\"]:has-text(\"Discard Changes\")"
+      fallback_2: "tagName: button, data-automation-id=\"persistentNavDiscardChangesModalConfirmButton\", text=\"Discard Changes\", type=\"button\""
+      fallback_3: "button:has-text(\"Discard Changes\")"
+      fallback_xpath: "(//button[@data-automation-id=\"persistentNavDiscardChangesModalConfirmButton\" and contains(text(), \"Discard Changes\") and @type=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-32"
+    name: "Hover over Recommended for YouView Your P"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"pex-recommended-for-you-section\"]"
+      fallback_1: "div[data-automation-id=\"pex-recommended-for-you-section\"]:has-text(\"Recommended for YouView Your ProfileBased on your\")"
+      fallback_2: "tagName: div, data-automation-id=\"pex-recommended-for-you-section\", text=\"Recommended for YouView Your ProfileBased on your\""
+      fallback_3: "div:has-text(\"Recommended for YouView Your ProfileBased on your\")"
+      fallback_xpath: "(//div[@data-automation-id=\"pex-recommended-for-you-section\" and contains(text(), \"Recommended for YouView Your ProfileBased on your\")])[1]"
+    timeout: 10000
+  - id: "step-33"
+    name: "Hover over Awaiting Your ActionYou're all"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"pex-home-left-column\"]"
+      fallback_1: "div[data-automation-id=\"pex-home-left-column\"]:has-text(\"Awaiting Your ActionYou're all caught up on your t\")"
+      fallback_2: "tagName: div, data-automation-id=\"pex-home-left-column\", text=\"Awaiting Your ActionYou're all caught up on your t\""
+      fallback_3: "div:has-text(\"Awaiting Your ActionYou're all caught up on your t\")"
+      fallback_xpath: "(//div[@data-automation-id=\"pex-home-left-column\" and contains(text(), \"Awaiting Your ActionYou're all caught up on your t\")])[1]"
+    timeout: 10000
+evidence:
+  types:
+    - "screenshot"

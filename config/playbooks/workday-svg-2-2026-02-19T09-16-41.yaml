@@ -1,0 +1,331 @@
+playbook:
+  id: "workday-svg-2-2026-02-19T09-16-41"
+  name: "workday-svg-2"
+  app: "workday"
+  version: "1.0"
+  description: "Automation for workday with capture id workday-svg-2-2026-02-19T09-16-41"
+base_url: "https://wd5.myworkday.com/qualys/d/home.htmld"
+inputs:
+  - name: "CREDENTIALS_PASSCODE"
+    prompt: "Enter password:"
+    required: false
+    validation:
+      min_length: 1
+steps:
+  - id: "step-1"
+    name: "Navigate to workday"
+    action: "navigate"
+    target: "/"
+    wait_for: "networkidle"
+    timeout: 15000
+  - id: "step-2"
+    name: "Wait for page to load (9192ms)"
+    action: "wait"
+    duration: 9192
+  - id: "step-3"
+    name: "Click Verifying your identityCancel "
+    action: "click"
+    selectors:
+      primary: "text=Verifying your identityCancel and take me to sign"
+      fallback_1: "div:has-text(\"Verifying your identityCancel and take me to sign\")"
+      fallback_2: "tagName: div, text=\"Verifying your identityCancel and take me to sign\""
+      fallback_3: "div:has-text(\"Verifying your identityCancel and take me to sign\")"
+      fallback_xpath: "(//div[contains(text(), \"Verifying your identityCancel and take me to sign\")])[1]"
+    timeout: 15000
+  - id: "step-4"
+    name: "Click Select"
+    action: "click"
+    selectors:
+      primary: "text=Select"
+      fallback_1: "a:has-text(\"Select\")[aria-label=\"Select Password.\"]"
+      fallback_2: "tagName: a, text=\"Select\", aria-label=\"Select Password.\", href^=\"/app/workday/exk1g3szb44CQoVt30h8/sso/saml\""
+      fallback_3: "a:has-text(\"Select\")"
+      fallback_xpath: "(//a[contains(text(), \"Select\") and @aria-label=\"Select Password.\" and starts-with(@href, \"/app/workday/exk1g3szb44CQoVt30h8/sso/saml\")])[1]"
+    timeout: 15000
+  - id: "step-5"
+    name: "Click Verify it's you with a securit"
+    action: "click"
+    selectors:
+      primary: "text=Verify it's you with a security methodsubkumar@qua"
+      fallback_1: "div:has-text(\"Verify it's you with a security methodsubkumar@qua\")"
+      fallback_2: "tagName: div, text=\"Verify it's you with a security methodsubkumar@qua\""
+      fallback_3: "div:has-text(\"Verify it's you with a security methodsubkumar@qua\")"
+      fallback_xpath: "(//div[contains(text(), \"Verify it's you with a security methodsubkumar@qua\")])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-6"
+    name: "Fill credentials.passcode"
+    action: "fill"
+    selectors:
+      primary: "#input72"
+      fallback_1: "input[id=\"input72\"][name=\"credentials.passcode\"]"
+      fallback_2: "tagName: input, id=\"input72\", name=\"credentials.passcode\", type=\"password\""
+      fallback_3: "input[name=\"credentials.passcode\"]"
+      fallback_xpath: "(//input[@id=\"input72\" and @name=\"credentials.passcode\" and @type=\"password\"])[1]"
+    value: "{{CREDENTIALS_PASSCODE}}"
+    timeout: 10000
+  - id: "step-7"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "input[type=\"submit\"]"
+      fallback_1: "input[type=\"submit\"]"
+      fallback_2: "tagName: input, type=\"submit\""
+      fallback_3: "input"
+      fallback_xpath: "(//input[@type=\"submit\"])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-8"
+    name: "Click Verify with your passwordsubku"
+    action: "click"
+    selectors:
+      primary: "text=Verify with your passwordsubkumar@qualys.comPasswo"
+      fallback_1: "div:has-text(\"Verify with your passwordsubkumar@qualys.comPasswo\")"
+      fallback_2: "tagName: div, text=\"Verify with your passwordsubkumar@qualys.comPasswo\""
+      fallback_3: "div:has-text(\"Verify with your passwordsubkumar@qualys.comPasswo\")"
+      fallback_xpath: "(//div[contains(text(), \"Verify with your passwordsubkumar@qualys.comPasswo\")])[1]"
+    timeout: 15000
+  - id: "step-9"
+    name: "Wait for page to load (2211ms)"
+    action: "wait"
+    duration: 2211
+  - id: "step-10"
+    name: "Hover over element"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"pex-home-banner\"]"
+      fallback_1: "div[data-automation-id=\"pex-home-banner\"]"
+      fallback_2: "tagName: div, data-automation-id=\"pex-home-banner\""
+      fallback_3: "div"
+      fallback_xpath: "(//div[@data-automation-id=\"pex-home-banner\"])[1]"
+    timeout: 10000
+  - id: "step-11"
+    name: "Hover over Personal"
+    action: "hover"
+    selectors:
+      primary: "#l1-personal-button"
+      fallback_1: "button[id=\"l1-personal-button\"][data-automation-id=\"sidebarL1\"]"
+      fallback_2: "tagName: button, id=\"l1-personal-button\", data-automation-id=\"sidebarL1\", text=\"Personal\", type=\"submit\""
+      fallback_3: "button:has-text(\"Personal\")"
+      fallback_xpath: "(//button[@id=\"l1-personal-button\" and @data-automation-id=\"sidebarL1\" and contains(text(), \"Personal\") and @type=\"submit\"])[1]"
+    timeout: 10000
+  - id: "step-12"
+    name: "Click Personal Information"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"sidebarL2\"]"
+      fallback_1: "a[data-automation-id=\"sidebarL2\"]:has-text(\"Personal Information\")"
+      fallback_2: "tagName: a, data-automation-id=\"sidebarL2\", text=\"Personal Information\", href^=\"/qualys/d/inst/13102!CK5mGhEKBggDEMenAhIHCgUI1A0QIg~~*QRZGpmph0Ls~/cacheable-task/2997$2151.htmld\""
+      fallback_3: "a:has-text(\"Personal Information\")"
+      fallback_xpath: "(//a[@data-automation-id=\"sidebarL2\" and contains(text(), \"Personal Information\") and starts-with(@href, \"/qualys/d/inst/13102!CK5mGhEKBggDEMenAhIHCgUI1A0QIg~~*QRZGpmph0Ls~/cacheable-task/2997$2151.htmld\")])[1]"
+    timeout: 15000
+  - id: "step-13"
+    name: "Wait for page to load (2064ms)"
+    action: "wait"
+    duration: 2064
+  - id: "step-14"
+    name: "Hover over Personal Information"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"sidebarL2\"]"
+      fallback_1: "a[data-automation-id=\"sidebarL2\"]:has-text(\"Personal Information\")"
+      fallback_2: "tagName: a, data-automation-id=\"sidebarL2\", text=\"Personal Information\", href^=\"/qualys/d/inst/13102!CK5mGhEKBggDEMenAhIHCgUI1A0QIg~~*QRZGpmph0Ls~/cacheable-task/2997$2151.htmld\""
+      fallback_3: "a:has-text(\"Personal Information\")"
+      fallback_xpath: "(//a[@data-automation-id=\"sidebarL2\" and contains(text(), \"Personal Information\") and starts-with(@href, \"/qualys/d/inst/13102!CK5mGhEKBggDEMenAhIHCgUI1A0QIg~~*QRZGpmph0Ls~/cacheable-task/2997$2151.htmld\")])[1]"
+    timeout: 10000
+  - id: "step-15"
+    name: "Hover over More (2)"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"moreLinkLabel\"]:has-text(\"More (2)\")"
+      fallback_1: "span[data-automation-id=\"moreLinkLabel\"]:has-text(\"More (2)\")"
+      fallback_2: "tagName: span, data-automation-id=\"moreLinkLabel\", text=\"More (2)\""
+      fallback_3: "span:has-text(\"More (2)\")"
+      fallback_xpath: "(//span[@data-automation-id=\"moreLinkLabel\" and contains(text(), \"More (2)\")])[1]"
+    timeout: 10000
+  - id: "step-16"
+    name: "Click More (2)"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"wd-MoreLink\"]:has-text(\"More (2)\")"
+      fallback_1: "div[data-automation-id=\"wd-MoreLink\"]:has-text(\"More (2)\")"
+      fallback_2: "tagName: div, data-automation-id=\"wd-MoreLink\", text=\"More (2)\", role=\"button\""
+      fallback_3: "div:has-text(\"More (2)\")"
+      fallback_xpath: "(//div[@data-automation-id=\"wd-MoreLink\" and contains(text(), \"More (2)\") and @role=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-17"
+    name: "Click Phone Numbers"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"groupedListItem\"]:has-text(\"Phone Numbers\")"
+      fallback_1: "a[data-automation-id=\"groupedListItem\"]:has-text(\"Phone Numbers\")"
+      fallback_2: "tagName: a, data-automation-id=\"groupedListItem\", text=\"Phone Numbers\""
+      fallback_3: "a:has-text(\"Phone Numbers\")"
+      fallback_xpath: "(//a[@data-automation-id=\"groupedListItem\" and contains(text(), \"Phone Numbers\")])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-18"
+    name: "Wait for page to load (655ms)"
+    action: "wait"
+    duration: 655
+  - id: "step-19"
+    name: "Hover over Phone NumbersSubham Kumar [C]E"
+    action: "hover"
+    selectors:
+      primary: "#workdayApplicationFrame"
+      fallback_1: "div[id=\"workdayApplicationFrame\"]:has-text(\"Phone NumbersSubham Kumar [C]EditHome Contact Info\")"
+      fallback_2: "tagName: div, id=\"workdayApplicationFrame\", text=\"Phone NumbersSubham Kumar [C]EditHome Contact Info\", aria-label=\"reading pane\", role=\"region\""
+      fallback_3: "div:has-text(\"Phone NumbersSubham Kumar [C]EditHome Contact Info\")"
+      fallback_xpath: "(//div[@id=\"workdayApplicationFrame\" and contains(text(), \"Phone NumbersSubham Kumar [C]EditHome Contact Info\") and @aria-label=\"reading pane\" and @role=\"region\"])[1]"
+    timeout: 10000
+  - id: "step-20"
+    name: "Click div"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"relatedIconContainer\"]"
+      fallback_1: "div[data-automation-id=\"relatedIconContainer\"][aria-label=\"Related Actions Subham Kumar [C]\"]"
+      fallback_2: "tagName: div, data-automation-id=\"relatedIconContainer\", aria-label=\"Related Actions Subham Kumar [C]\", role=\"button\""
+      fallback_3: "div"
+      fallback_xpath: "(//div[@data-automation-id=\"relatedIconContainer\" and @aria-label=\"Related Actions Subham Kumar [C]\" and @role=\"button\"])[1]"
+    timeout: 15000
+  - id: "step-21"
+    name: "Hover over My Delegations"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"relatedActionsItemLabel\"]"
+      fallback_1: "div[data-automation-id=\"relatedActionsItemLabel\"]:has-text(\"My Delegations\")"
+      fallback_2: "tagName: div, data-automation-id=\"relatedActionsItemLabel\", text=\"My Delegations\""
+      fallback_3: "div:has-text(\"My Delegations\")"
+      fallback_xpath: "(//div[@data-automation-id=\"relatedActionsItemLabel\" and contains(text(), \"My Delegations\")])[1]"
+    timeout: 10000
+  - id: "step-22"
+    name: "Click My Delegations"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"relatedActionsSublistItem\"]"
+      fallback_1: "div[data-automation-id=\"relatedActionsSublistItem\"]:has-text(\"My Delegations\")"
+      fallback_2: "tagName: div, data-automation-id=\"relatedActionsSublistItem\", text=\"My Delegations\", role=\"menuitem\""
+      fallback_3: "div:has-text(\"My Delegations\")"
+      fallback_xpath: "(//div[@data-automation-id=\"relatedActionsSublistItem\" and contains(text(), \"My Delegations\") and @role=\"menuitem\"])[1]"
+    timeout: 15000
+  - id: "step-23"
+    name: "Hover over Subham Kumar [C]"
+    action: "hover"
+    selectors:
+      primary: "#promptOption-gwt-uid-13"
+      fallback_1: "div[id=\"promptOption-gwt-uid-13\"][data-automation-id=\"promptOption\"]"
+      fallback_2: "tagName: div, id=\"promptOption-gwt-uid-13\", data-automation-id=\"promptOption\", text=\"Subham Kumar [C]\", aria-label=\"Subham Kumar [C]\", role=\"link\", title=\"Subham Kumar [C]\""
+      fallback_3: "div:has-text(\"Subham Kumar [C]\")"
+      fallback_xpath: "(//div[@id=\"promptOption-gwt-uid-13\" and @data-automation-id=\"promptOption\" and contains(text(), \"Subham Kumar [C]\") and @aria-label=\"Subham Kumar [C]\" and @role=\"link\" and @title=\"Subham Kumar [C]\"])[1]"
+    timeout: 10000
+  - id: "step-24"
+    name: "Wait for page to load (315ms)"
+    action: "wait"
+    duration: 315
+  - id: "step-25"
+    name: "Hover over Subham Kumar [C]"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"decorationWrapper\"]:has-text(\"Subham Kumar [C]\")"
+      fallback_1: "div[data-automation-id=\"decorationWrapper\"]:has-text(\"Subham Kumar [C]\")"
+      fallback_2: "tagName: div, data-automation-id=\"decorationWrapper\", text=\"Subham Kumar [C]\""
+      fallback_3: "div:has-text(\"Subham Kumar [C]\")"
+      fallback_xpath: "(//div[@data-automation-id=\"decorationWrapper\" and contains(text(), \"Subham Kumar [C]\")])[1]"
+    timeout: 10000
+  - id: "step-26"
+    name: "Hover over Delegation History"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"tabLabel\"]"
+      fallback_1: "div[data-automation-id=\"tabLabel\"]:has-text(\"Delegation History\")"
+      fallback_2: "tagName: div, data-automation-id=\"tabLabel\", text=\"Delegation History\""
+      fallback_3: "div:has-text(\"Delegation History\")"
+      fallback_xpath: "(//div[@data-automation-id=\"tabLabel\" and contains(text(), \"Delegation History\")])[1]"
+    timeout: 10000
+  - id: "step-27"
+    name: "Click Delegation History"
+    action: "click"
+    selectors:
+      primary: "#tab_ded8e2f1-b2ff-401a-bd22-290b7b3f465a"
+      fallback_1: "li[id=\"tab_ded8e2f1-b2ff-401a-bd22-290b7b3f465a\"][data-automation-id=\"tab\"]"
+      fallback_2: "tagName: li, id=\"tab_ded8e2f1-b2ff-401a-bd22-290b7b3f465a\", data-automation-id=\"tab\", text=\"Delegation History\", role=\"tab\""
+      fallback_3: "li:has-text(\"Delegation History\")"
+      fallback_xpath: "(//li[@id=\"tab_ded8e2f1-b2ff-401a-bd22-290b7b3f465a\" and @data-automation-id=\"tab\" and contains(text(), \"Delegation History\") and @role=\"tab\"])[1]"
+    timeout: 15000
+  - id: "step-28"
+    name: "Wait for page to load (14ms)"
+    action: "wait"
+    duration: 14
+  - id: "step-29"
+    name: "Hover over Delegation History0 items"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"gridToolbar\"]"
+      fallback_1: "div[data-automation-id=\"gridToolbar\"]:has-text(\"Delegation History0 items\")"
+      fallback_2: "tagName: div, data-automation-id=\"gridToolbar\", text=\"Delegation History0 items\""
+      fallback_3: "div:has-text(\"Delegation History0 items\")"
+      fallback_xpath: "(//div[@data-automation-id=\"gridToolbar\" and contains(text(), \"Delegation History0 items\")])[1]"
+    timeout: 10000
+  - id: "step-30"
+    name: "Hover over Attachment(s)"
+    action: "hover"
+    selectors:
+      primary: "#button-grid-api-keyadd14ae83ac05a62-110.6"
+      fallback_1: "button[id=\"button-grid-api-keyadd14ae83ac05a62-110.6\"][data-automation-id=\"buttonHeader110.6\"]"
+      fallback_2: "tagName: button, id=\"button-grid-api-keyadd14ae83ac05a62-110.6\", data-automation-id=\"buttonHeader110.6\", text=\"Attachment(s)\", type=\"button\", title=\"Attachment(s)\""
+      fallback_3: "button:has-text(\"Attachment(s)\")"
+      fallback_xpath: "(//button[@id=\"button-grid-api-keyadd14ae83ac05a62-110.6\" and @data-automation-id=\"buttonHeader110.6\" and contains(text(), \"Attachment(s)\") and @type=\"button\" and @title=\"Attachment(s)\"])[1]"
+    timeout: 10000
+  - id: "step-31"
+    name: "Hover over element"
+    action: "hover"
+    selectors:
+      primary: "[data-testid=\"collapseTableIcon\"]"
+      fallback_1: "button[data-testid=\"collapseTableIcon\"][data-automation-id=\"collapseTableIcon\"]"
+      fallback_2: "tagName: button, data-testid=\"collapseTableIcon\", data-automation-id=\"collapseTableIcon\", aria-label=\"Collapse Rows\", type=\"button\", title=\"Collapse Rows\""
+      fallback_3: "button"
+      fallback_xpath: "(//button[@data-testid=\"collapseTableIcon\" and @data-automation-id=\"collapseTableIcon\" and @aria-label=\"Collapse Rows\" and @type=\"button\" and @title=\"Collapse Rows\"])[1]"
+    timeout: 10000
+  - id: "step-32"
+    name: "Hover over element"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"buttonContainer\"]"
+      fallback_1: "div[data-automation-id=\"buttonContainer\"][role=\"toolbar\"]"
+      fallback_2: "tagName: div, data-automation-id=\"buttonContainer\", role=\"toolbar\""
+      fallback_3: "div"
+      fallback_xpath: "(//div[@data-automation-id=\"buttonContainer\" and @role=\"toolbar\"])[1]"
+    timeout: 10000
+  - id: "step-33"
+    name: "Click div"
+    action: "click"
+    selectors:
+      primary: "[data-automation-id=\"gridFullscreenIconButton\"]"
+      fallback_1: "div[data-automation-id=\"gridFullscreenIconButton\"][aria-label=\"Toggle Fullscreen Viewing Mode\"]"
+      fallback_2: "tagName: div, data-automation-id=\"gridFullscreenIconButton\", aria-label=\"Toggle Fullscreen Viewing Mode\", role=\"button\", title=\"Toggle Fullscreen Viewing Mode\""
+      fallback_3: "div"
+      fallback_xpath: "(//div[@data-automation-id=\"gridFullscreenIconButton\" and @aria-label=\"Toggle Fullscreen Viewing Mode\" and @role=\"button\" and @title=\"Toggle Fullscreen Viewing Mode\"])[1]"
+    timeout: 15000
+  - id: "step-34"
+    name: "Hover over Delegation History0 itemsDeleg"
+    action: "hover"
+    selectors:
+      primary: "#fullscreenID"
+      fallback_1: "div[id=\"fullscreenID\"]:has-text(\"Delegation History0 itemsDelegation HistoryActionA\")"
+      fallback_2: "tagName: div, id=\"fullscreenID\", text=\"Delegation History0 itemsDelegation HistoryActionA\""
+      fallback_3: "div:has-text(\"Delegation History0 itemsDelegation HistoryActionA\")"
+      fallback_xpath: "(//div[@id=\"fullscreenID\" and contains(text(), \"Delegation History0 itemsDelegation HistoryActionA\")])[1]"
+    timeout: 10000
+  - id: "step-35"
+    name: "Hover over Delegation History0 items"
+    action: "hover"
+    selectors:
+      primary: "[data-automation-id=\"gridToolbar\"]"
+      fallback_1: "div[data-automation-id=\"gridToolbar\"]:has-text(\"Delegation History0 items\")"
+      fallback_2: "tagName: div, data-automation-id=\"gridToolbar\", text=\"Delegation History0 items\""
+      fallback_3: "div:has-text(\"Delegation History0 items\")"
+      fallback_xpath: "(//div[@data-automation-id=\"gridToolbar\" and contains(text(), \"Delegation History0 items\")])[1]"
+    timeout: 10000
+evidence:
+  types:
+    - "screenshot"

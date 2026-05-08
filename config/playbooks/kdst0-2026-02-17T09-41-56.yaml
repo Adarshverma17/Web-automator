@@ -1,0 +1,248 @@
+playbook:
+  id: "kdst0-2026-02-17T09-41-56"
+  name: "kdst0"
+  app: "knowbe4"
+  version: "1.0"
+  description: "Automation for knowbe4 with capture id kdst0-2026-02-17T09-41-56"
+base_url: "https://training.knowbe4.com/app/login"
+inputs:
+  - name: "REGISTRATION_EMAIL"
+    prompt: "Enter email address:"
+    required: false
+    validation:
+      pattern: "^[^@]+@[^@]+\\.[^@]+$"
+  - name: "CREDENTIALS_PASSCODE"
+    prompt: "Enter password:"
+    required: false
+    validation:
+      min_length: 1
+steps:
+  - id: "step-1"
+    name: "Navigate to knowbe4"
+    action: "navigate"
+    target: "/"
+    wait_for: "networkidle"
+    timeout: 15000
+  - id: "step-2"
+    name: "Wait for page to load (8258ms)"
+    action: "wait"
+    duration: 8258
+  - id: "step-3"
+    name: "Hover over Sign In  Please sign in with y"
+    action: "hover"
+    selectors:
+      primary: "[data-testid=\"column\"]"
+      fallback_1: "div[data-testid=\"column\"]"
+      fallback_2: "tagName: div, data-testid=\"column\""
+      fallback_xpath: "(//div[@data-testid=\"column\"])[1]"
+    timeout: 10000
+  - id: "step-4"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "#REGISTRATION-EMAIL"
+      fallback_1: "input[id=\"REGISTRATION-EMAIL\"][type=\"email\"]"
+      fallback_2: "tagName: input, id=\"REGISTRATION-EMAIL\", type=\"email\""
+      fallback_xpath: "(//input[@id=\"REGISTRATION-EMAIL\" and @type=\"email\"])[1]"
+    timeout: 15000
+  - id: "step-5"
+    name: "Fill REGISTRATION-EMAIL"
+    action: "fill"
+    selectors:
+      primary: "#REGISTRATION-EMAIL"
+      fallback_1: "input[id=\"REGISTRATION-EMAIL\"][type=\"email\"]"
+      fallback_2: "tagName: input, id=\"REGISTRATION-EMAIL\", type=\"email\""
+      fallback_xpath: "(//input[@id=\"REGISTRATION-EMAIL\" and @type=\"email\"])[1]"
+    value: "{{REGISTRATION_EMAIL}}"
+    timeout: 10000
+  - id: "step-6"
+    name: "Fill REGISTRATION-EMAIL"
+    action: "fill"
+    selectors:
+      primary: "#REGISTRATION-EMAIL"
+      fallback_1: "input[id=\"REGISTRATION-EMAIL\"][type=\"email\"]"
+      fallback_2: "tagName: input, id=\"REGISTRATION-EMAIL\", type=\"email\""
+      fallback_xpath: "(//input[@id=\"REGISTRATION-EMAIL\" and @type=\"email\"])[1]"
+    value: "{{REGISTRATION_EMAIL}}"
+    timeout: 10000
+  - id: "step-7"
+    name: "Click Continue"
+    action: "click"
+    selectors:
+      primary: "#LOGIN-SUBMIT-BTN"
+      fallback_1: "button[id=\"LOGIN-SUBMIT-BTN\"][type=\"submit\"]"
+      fallback_2: "tagName: button, id=\"LOGIN-SUBMIT-BTN\", type=\"submit\", text=\"Continue\""
+      fallback_xpath: "(//button[@id=\"LOGIN-SUBMIT-BTN\" and @type=\"submit\" and contains(text(), \"Continue\")])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-8"
+    name: "Wait for page to load (10ms)"
+    action: "wait"
+    duration: 10
+  - id: "step-9"
+    name: "Hover over Continue"
+    action: "hover"
+    selectors:
+      primary: "#LOGIN-SUBMIT-BTN"
+      fallback_1: "button[id=\"LOGIN-SUBMIT-BTN\"][type=\"submit\"]"
+      fallback_2: "tagName: button, id=\"LOGIN-SUBMIT-BTN\", type=\"submit\", text=\"Continue\""
+      fallback_xpath: "(//button[@id=\"LOGIN-SUBMIT-BTN\" and @type=\"submit\" and contains(text(), \"Continue\")])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-10"
+    name: "Wait for page to load (2068ms)"
+    action: "wait"
+    duration: 2068
+  - id: "step-11"
+    name: "Click Verifying your identityCancel "
+    action: "click"
+    selectors:
+      primary: "text=Verifying your identityCancel and take me to sign"
+      fallback_1: "div"
+      fallback_2: "tagName: div, text=\"Verifying your identityCancel and take me to sign\""
+      fallback_xpath: "(//div[contains(text(), \"Verifying your identityCancel and take me to sign\")])[1]"
+    timeout: 15000
+  - id: "step-12"
+    name: "Click Select"
+    action: "click"
+    selectors:
+      primary: "[aria-label=\"Select Password.\"]"
+      fallback_1: "a[aria-label=\"Select Password.\"][href=\"/app/knowbe4/exk1tu2j51rExnUTz0h8/sso/saml\"]"
+      fallback_2: "tagName: a, aria-label=\"Select Password.\", href=\"/app/knowbe4/exk1tu2j51rExnUTz0h8/sso/saml\", text=\"Select\""
+      fallback_xpath: "(//a[@aria-label=\"Select Password.\" and @href=\"/app/knowbe4/exk1tu2j51rExnUTz0h8/sso/saml\" and contains(text(), \"Select\")])[1]"
+    timeout: 15000
+  - id: "step-13"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "#input72"
+      fallback_1: "input[id=\"input72\"][name=\"credentials.passcode\"][type=\"password\"]"
+      fallback_2: "tagName: input, id=\"input72\", name=\"credentials.passcode\", type=\"password\""
+      fallback_xpath: "(//input[@id=\"input72\" and @name=\"credentials.passcode\" and @type=\"password\"])[1]"
+    timeout: 15000
+  - id: "step-14"
+    name: "Fill credentials.passcode"
+    action: "fill"
+    selectors:
+      primary: "#input72"
+      fallback_1: "input[id=\"input72\"][name=\"credentials.passcode\"][type=\"password\"]"
+      fallback_2: "tagName: input, id=\"input72\", name=\"credentials.passcode\", type=\"password\""
+      fallback_xpath: "(//input[@id=\"input72\" and @name=\"credentials.passcode\" and @type=\"password\"])[1]"
+    value: "{{CREDENTIALS_PASSCODE}}"
+    timeout: 10000
+  - id: "step-15"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "input[type=\"submit\"]"
+      fallback_1: "input[type=\"submit\"]"
+      fallback_2: "tagName: input, type=\"submit\""
+      fallback_xpath: "(//input[@type=\"submit\"])[1]"
+    timeout: 15000
+    wait_for: "networkidle"
+  - id: "step-16"
+    name: "Wait for page to load (4287ms)"
+    action: "wait"
+    duration: 4287
+  - id: "step-17"
+    name: "Hover over You have completed all of your"
+    action: "hover"
+    selectors:
+      primary: "[data-testid=\"row\"]"
+      fallback_1: "div[data-testid=\"row\"]"
+      fallback_2: "tagName: div, data-testid=\"row\", text=\"You have completed all of your assigned training!\""
+      fallback_xpath: "(//div[@data-testid=\"row\" and contains(text(), \"You have completed all of your assigned training!\")])[1]"
+    timeout: 10000
+  - id: "step-18"
+    name: "Click Badges"
+    action: "click"
+    selectors:
+      primary: "#nav-item-badges"
+      fallback_1: "a[id=\"nav-item-badges\"][aria-label=\"Badges\"][href=\"/lx/badges\"]"
+      fallback_2: "tagName: a, id=\"nav-item-badges\", aria-label=\"Badges\", href=\"/lx/badges\", text=\"Badges\""
+      fallback_xpath: "(//a[@id=\"nav-item-badges\" and @aria-label=\"Badges\" and @href=\"/lx/badges\" and contains(text(), \"Badges\")])[1]"
+    timeout: 15000
+  - id: "step-19"
+    name: "Wait for page to load (36ms)"
+    action: "wait"
+    duration: 36
+  - id: "step-20"
+    name: "Hover over Your Achievements Good work, C"
+    action: "hover"
+    selectors:
+      primary: "#LEARNER_EXPERIENCE-BADGES-CONTAINER"
+      fallback_1: "div[id=\"LEARNER_EXPERIENCE-BADGES-CONTAINER\"]"
+      fallback_2: "tagName: div, id=\"LEARNER_EXPERIENCE-BADGES-CONTAINER\""
+      fallback_xpath: "(//div[@id=\"LEARNER_EXPERIENCE-BADGES-CONTAINER\"])[1]"
+    timeout: 10000
+  - id: "step-21"
+    name: "Hover over Subham Kumar"
+    action: "hover"
+    selectors:
+      primary: "#navbarDropdown"
+      fallback_1: "a[id=\"navbarDropdown\"][role=\"button\"][href=\"/lx/badges\"]"
+      fallback_2: "tagName: a, id=\"navbarDropdown\", role=\"button\", href=\"/lx/badges\", text=\"Subham Kumar\""
+      fallback_xpath: "(//a[@id=\"navbarDropdown\" and @role=\"button\" and @href=\"/lx/badges\" and contains(text(), \"Subham Kumar\")])[1]"
+    timeout: 10000
+  - id: "step-22"
+    name: "Click Subham Kumar"
+    action: "click"
+    selectors:
+      primary: "text=Subham Kumar"
+      fallback_1: "span[title=\"Subham Kumar\"]"
+      fallback_2: "tagName: span, text=\"Subham Kumar\", title=\"Subham Kumar\""
+      fallback_xpath: "(//span[contains(text(), \"Subham Kumar\") and @title=\"Subham Kumar\"])[1]"
+    timeout: 15000
+  - id: "step-23"
+    name: "Click Profile"
+    action: "click"
+    selectors:
+      primary: "a[href=\"/lx/profile\"]"
+      fallback_1: "a[href=\"/lx/profile\"]"
+      fallback_2: "tagName: a, href=\"/lx/profile\", text=\"Profile\""
+      fallback_xpath: "(//a[@href=\"/lx/profile\" and contains(text(), \"Profile\")])[1]"
+    timeout: 15000
+  - id: "step-24"
+    name: "Wait for page to load (519ms)"
+    action: "wait"
+    duration: 519
+  - id: "step-25"
+    name: "Hover over Your Profile Show me around"
+    action: "hover"
+    selectors:
+      primary: "[data-testid=\"card-0p5nj1v8c59g\"]"
+      fallback_1: "div[data-testid=\"card-0p5nj1v8c59g\"][id=\"card-0p5nj1v8c59g\"]"
+      fallback_2: "tagName: div, data-testid=\"card-0p5nj1v8c59g\", id=\"card-0p5nj1v8c59g\", text=\"Your Profile Show me around\""
+      fallback_xpath: "(//div[@data-testid=\"card-0p5nj1v8c59g\" and @id=\"card-0p5nj1v8c59g\" and contains(text(), \"Your Profile Show me around\")])[1]"
+    timeout: 10000
+  - id: "step-26"
+    name: "Hover over Password"
+    action: "hover"
+    selectors:
+      primary: "[data-testid=\"column\"]"
+      fallback_1: "div[data-testid=\"column\"]"
+      fallback_2: "tagName: div, data-testid=\"column\", text=\"Password\""
+      fallback_xpath: "(//div[@data-testid=\"column\" and contains(text(), \"Password\")])[1]"
+    timeout: 10000
+  - id: "step-27"
+    name: "Click Save"
+    action: "click"
+    selectors:
+      primary: "#save-btn"
+      fallback_1: "button[id=\"save-btn\"][aria-label=\"Save\"][role=\"button\"]"
+      fallback_2: "tagName: button, id=\"save-btn\", aria-label=\"Save\", role=\"button\", type=\"button\", text=\"Save\""
+      fallback_xpath: "(//button[@id=\"save-btn\" and @aria-label=\"Save\" and @role=\"button\" and @type=\"button\" and contains(text(), \"Save\")])[1]"
+    timeout: 15000
+  - id: "step-28"
+    name: "Wait for page to load (789ms)"
+    action: "wait"
+    duration: 789
+  - id: "step-29"
+    name: "Hover over Dashboard"
+    action: "hover"
+    selectors:
+      primary: "#LEARNER_EXPERIENCE-DASHBOARD-CONTAINER"
+      fallback_1: "div[id=\"LEARNER_EXPERIENCE-DASHBOARD-CONTAINER\"]"
+      fallback_2: "tagName: div, id=\"LEARNER_EXPERIENCE-DASHBOARD-CONTAINER\", text=\"Dashboard\""
+      fallback_xpath: "(//div[@id=\"LEARNER_EXPERIENCE-DASHBOARD-CONTAINER\" and contains(text(), \"Dashboard\")])[1]"
+    timeout: 10000

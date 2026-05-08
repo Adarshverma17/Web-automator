@@ -1,0 +1,85 @@
+playbook:
+  id: "test-cptrs-2026-02-24T05-11-10"
+  name: "test-cptrs"
+  app: "youtube"
+  version: "1.0"
+  description: "Automation for youtube with capture id test-cptrs-2026-02-24T05-11-10"
+base_url: "https://www.youtube.com"
+steps:
+  - id: "step-1"
+    name: "Navigate to youtube"
+    action: "navigate"
+    target: "/"
+    wait_for: "networkidle"
+    timeout: 15000
+  - id: "step-2"
+    name: "Wait for page to load (6475ms)"
+    action: "wait"
+    duration: 6475
+  - id: "step-3"
+    name: "Hover over Try searching to get started"
+    action: "hover"
+    selectors:
+      primary: "#content"
+      fallback_1: "div[id=\"content\"]:has-text(\"Try searching to get started\")"
+      fallback_2: "tagName: div, id=\"content\", text=\"Try searching to get started\""
+      fallback_3: "div:has-text(\"Try searching to get started\")"
+      fallback_xpath: "(//div[@id=\"content\" and contains(text(), \"Try searching to get started\")])[1]"
+    timeout: 10000
+  - id: "step-4"
+    name: "Hover over Try searching to get started"
+    action: "hover"
+    selectors:
+      primary: "#content-wrapper"
+      fallback_1: "div[id=\"content-wrapper\"]:has-text(\"Try searching to get started\")"
+      fallback_2: "tagName: div, id=\"content-wrapper\", text=\"Try searching to get started\""
+      fallback_3: "div:has-text(\"Try searching to get started\")"
+      fallback_xpath: "(//div[@id=\"content-wrapper\" and contains(text(), \"Try searching to get started\")])[1]"
+    timeout: 10000
+  - id: "step-5"
+    name: "Hover over Home\n  \n  \n    Home"
+    action: "hover"
+    selectors:
+      primary: "#endpoint"
+      fallback_1: "a[id=\"endpoint\"]:has-text(\"Home\n  \n  \n    Home\")"
+      fallback_2: "tagName: a, id=\"endpoint\", text=\"Home\n  \n  \n    Home\", aria-label=\"Home\", href^=\"/\", title=\"Home\""
+      fallback_3: "a:has-text(\"Home\n  \n  \n    Home\")"
+      fallback_xpath: "(//a[@id=\"endpoint\" and contains(text(), \"Home\n  \n  \n    Home\") and @aria-label=\"Home\" and starts-with(@href, \"/\") and @title=\"Home\"])[1]"
+    timeout: 10000
+  - id: "step-6"
+    name: "Click button"
+    action: "click"
+    selectors:
+      primary: "#button"
+      fallback_1: "button[id=\"button\"][aria-label=\"Guide\"]"
+      fallback_2: "tagName: button, id=\"button\", aria-label=\"Guide\", type=\"submit\""
+      fallback_3: "button"
+      fallback_xpath: "(//button[@id=\"button\" and @aria-label=\"Guide\" and @type=\"submit\"])[1]"
+    timeout: 15000
+  - id: "step-7"
+    name: "Hover over IN"
+    action: "hover"
+    selectors:
+      primary: "#header"
+      fallback_1: "div[id=\"header\"]:has-text(\"IN\")"
+      fallback_2: "tagName: div, id=\"header\", text=\"IN\""
+      fallback_3: "div:has-text(\"IN\")"
+      fallback_xpath: "(//div[@id=\"header\" and contains(text(), \"IN\")])[1]"
+    timeout: 10000
+  - id: "step-8"
+    name: "Click You"
+    action: "click"
+    selectors:
+      primary: "[role=\"link\"]"
+      fallback_1: "tp-yt-paper-item[role=\"link\"]"
+      fallback_2: "tagName: tp-yt-paper-item, role=\"link\""
+      fallback_3: "tp-yt-paper-item"
+      fallback_xpath: "(//tp-yt-paper-item[@role=\"link\"])[1]"
+    timeout: 15000
+  - id: "step-9"
+    name: "Wait for page to load (16ms)"
+    action: "wait"
+    duration: 16
+evidence:
+  types:
+    - "screenshot"

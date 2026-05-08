@@ -1,0 +1,195 @@
+playbook:
+  id: "wiki-2026-03-08T22-57-48"
+  name: "wiki"
+  app: "wikipiea"
+  version: "1.0"
+  description: "Automation for wikipiea with capture id wiki-2026-03-08T22-57-48"
+base_url: "https://www.wikipedia.org"
+inputs:
+  - name: "SEARCH"
+    prompt: "Enter search:"
+    required: false
+    validation:
+      min_length: 1
+steps:
+  - id: "step-1"
+    name: "Navigate to wikipiea"
+    action: "navigate"
+    target: "/"
+    wait_for: "networkidle"
+    timeout: 15000
+  - id: "step-2"
+    name: "Wait for page to load (5138ms)"
+    action: "wait"
+    duration: 5138
+  - id: "step-3"
+    name: "Hover over English\n7,141,000+ articles\n\n\n"
+    action: "hover"
+    selectors:
+      primary: "[aria-label=\"Top languages\"]"
+      fallback_1: "nav[aria-label=\"Top languages\"]"
+      fallback_2: "tagName: nav, aria-label=\"Top languages\""
+      fallback_3: "nav"
+      fallback_xpath: "(//nav[@aria-label=\"Top languages\"])[1]"
+    timeout: 10000
+  - id: "step-4"
+    name: "Click English\n7,141,000+ articles"
+    action: "click"
+    selectors:
+      primary: "#js-link-box-en"
+      fallback_1: "a[id=\"js-link-box-en\"]:has-text(\"English\n7,141,000+ articles\")"
+      fallback_2: "tagName: a, id=\"js-link-box-en\", text=\"English\n7,141,000+ articles\", href^=\"/\", title=\"English — Wikipedia — The Free Encyclopedia\""
+      fallback_3: "a:has-text(\"English\n7,141,000+ articles\")"
+      fallback_xpath: "(//a[@id=\"js-link-box-en\" and contains(text(), \"English\n7,141,000+ articles\") and starts-with(@href, \"/\") and @title=\"English — Wikipedia — The Free Encyclopedia\"])[1]"
+    timeout: 15000
+  - id: "step-5"
+    name: "Wait for page to load (206ms)"
+    action: "wait"
+    duration: 206
+  - id: "step-6"
+    name: "Hover over Wiki Loves Folklore"
+    action: "hover"
+    selectors:
+      primary: "#cbnnr-lineone"
+      fallback_1: "span[id=\"cbnnr-lineone\"]:has-text(\"Wiki Loves Folklore\")"
+      fallback_2: "tagName: span, id=\"cbnnr-lineone\", text=\"Wiki Loves Folklore\""
+      fallback_3: "span:has-text(\"Wiki Loves Folklore\")"
+      fallback_xpath: "(//span[@id=\"cbnnr-lineone\" and contains(text(), \"Wiki Loves Folklore\")])[1]"
+    timeout: 10000
+  - id: "step-7"
+    name: "Hover over Main PageTalk\n\t\t\n\t\t\n\t\n\n\n\t\t\t\t\t\t"
+    action: "hover"
+    selectors:
+      primary: "#left-navigation"
+      fallback_1: "div[id=\"left-navigation\"]:has-text(\"Main PageTalk\n\t\t\n\t\t\n\t\n\n\n\t\t\t\t\t\t\t\t\n\n\t\n\tEnglish\")"
+      fallback_2: "tagName: div, id=\"left-navigation\", text=\"Main PageTalk\n\t\t\n\t\t\n\t\n\n\n\t\t\t\t\t\t\t\t\n\n\t\n\tEnglish\""
+      fallback_3: "div:has-text(\"Main PageTalk\n\t\t\n\t\t\n\t\n\n\n\t\t\t\t\t\t\t\t\n\n\t\n\tEnglish\")"
+      fallback_xpath: "(//div[@id=\"left-navigation\" and contains(text(), \"Main PageTalk\n\t\t\n\t\t\n\t\n\n\n\t\t\t\t\t\t\t\t\n\n\t\n\tEnglish\")])[1]"
+    timeout: 10000
+  - id: "step-8"
+    name: "Hover over From Wikipedia, the free encyc"
+    action: "hover"
+    selectors:
+      primary: "#bodyContent"
+      fallback_1: "div[id=\"bodyContent\"]:has-text(\"From Wikipedia, the free encyclopedia\")"
+      fallback_2: "tagName: div, id=\"bodyContent\", text=\"From Wikipedia, the free encyclopedia\""
+      fallback_3: "div:has-text(\"From Wikipedia, the free encyclopedia\")"
+      fallback_xpath: "(//div[@id=\"bodyContent\" and contains(text(), \"From Wikipedia, the free encyclopedia\")])[1]"
+    timeout: 10000
+  - id: "step-9"
+    name: "Hover over Welcome to Wikipedia,"
+    action: "hover"
+    selectors:
+      primary: "#mp-welcome"
+      fallback_1: "div[id=\"mp-welcome\"]:has-text(\"Welcome to Wikipedia,\")"
+      fallback_2: "tagName: div, id=\"mp-welcome\", text=\"Welcome to Wikipedia,\""
+      fallback_3: "div:has-text(\"Welcome to Wikipedia,\")"
+      fallback_xpath: "(//div[@id=\"mp-welcome\" and contains(text(), \"Welcome to Wikipedia,\")])[1]"
+    timeout: 10000
+  - id: "step-10"
+    name: "Click input"
+    action: "click"
+    selectors:
+      primary: "#searchInput"
+      fallback_1: "input[id=\"searchInput\"][name=\"search\"]"
+      fallback_2: "tagName: input, id=\"searchInput\", name=\"search\", aria-label=\"Search Wikipedia\", type=\"search\", placeholder=\"Search Wikipedia\", title=\"Search Wikipedia [Alt+Shift+f]\""
+      fallback_3: "input[name=\"search\"]"
+      fallback_xpath: "(//input[@id=\"searchInput\" and @name=\"search\" and @aria-label=\"Search Wikipedia\" and @type=\"search\" and @placeholder=\"Search Wikipedia\" and @title=\"Search Wikipedia [Alt+Shift+f]\"])[1]"
+    timeout: 15000
+  - id: "step-11"
+    name: "Fill search"
+    action: "fill"
+    selectors:
+      primary: "[name=\"search\"]"
+      fallback_1: "input[name=\"search\"][aria-label=\"Search Wikipedia\"]"
+      fallback_2: "tagName: input, name=\"search\", aria-label=\"Search Wikipedia\", role=\"combobox\", type=\"search\", placeholder=\"Search Wikipedia\", title=\"Search Wikipedia [Alt+Shift+f]\""
+      fallback_3: "input[name=\"search\"]"
+      fallback_xpath: "(//input[@name=\"search\" and @aria-label=\"Search Wikipedia\" and @role=\"combobox\" and @type=\"search\" and @placeholder=\"Search Wikipedia\" and @title=\"Search Wikipedia [Alt+Shift+f]\"])[1]"
+    value: "{{SEARCH}}"
+    timeout: 10000
+  - id: "step-12"
+    name: "Fill search"
+    action: "fill"
+    selectors:
+      primary: "[name=\"search\"]"
+      fallback_1: "input[name=\"search\"][aria-label=\"Search Wikipedia\"]"
+      fallback_2: "tagName: input, name=\"search\", aria-label=\"Search Wikipedia\", role=\"combobox\", type=\"search\", placeholder=\"Search Wikipedia\", title=\"Search Wikipedia [Alt+Shift+f]\""
+      fallback_3: "input[name=\"search\"]"
+      fallback_xpath: "(//input[@name=\"search\" and @aria-label=\"Search Wikipedia\" and @role=\"combobox\" and @type=\"search\" and @placeholder=\"Search Wikipedia\" and @title=\"Search Wikipedia [Alt+Shift+f]\"])[1]"
+    value: "{{SEARCH}}"
+    timeout: 10000
+  - id: "step-13"
+    name: "Click Search"
+    action: "click"
+    selectors:
+      primary: "text=Search"
+      fallback_1: "button:has-text(\"Search\")[type=\"submit\"]"
+      fallback_2: "tagName: button, text=\"Search\", type=\"submit\""
+      fallback_3: "button:has-text(\"Search\")"
+      fallback_xpath: "(//button[contains(text(), \"Search\") and @type=\"submit\"])[1]"
+    timeout: 15000
+  - id: "step-14"
+    name: "Wait for page to load (421ms)"
+    action: "wait"
+    duration: 421
+  - id: "step-15"
+    name: "Hover over Wiki Loves Folklore"
+    action: "hover"
+    selectors:
+      primary: "#cbnnr-lineone"
+      fallback_1: "span[id=\"cbnnr-lineone\"]:has-text(\"Wiki Loves Folklore\")"
+      fallback_2: "tagName: span, id=\"cbnnr-lineone\", text=\"Wiki Loves Folklore\""
+      fallback_3: "span:has-text(\"Wiki Loves Folklore\")"
+      fallback_xpath: "(//span[@id=\"cbnnr-lineone\" and contains(text(), \"Wiki Loves Folklore\")])[1]"
+    timeout: 10000
+  - id: "step-16"
+    name: "Click Samuel Osgood"
+    action: "click"
+    selectors:
+      primary: "text=Samuel Osgood"
+      fallback_1: "a:has-text(\"Samuel Osgood\")[href^=\"/wiki/Samuel_Osgood\"]"
+      fallback_2: "tagName: a, text=\"Samuel Osgood\", href^=\"/wiki/Samuel_Osgood\""
+      fallback_3: "a:has-text(\"Samuel Osgood\")"
+      fallback_xpath: "(//a[contains(text(), \"Samuel Osgood\") and starts-with(@href, \"/wiki/Samuel_Osgood\")])[1]"
+    timeout: 15000
+  - id: "step-17"
+    name: "Wait for page to load (351ms)"
+    action: "wait"
+    duration: 351
+  - id: "step-18"
+    name: "Hover over Harvard College"
+    action: "hover"
+    selectors:
+      primary: "text=Harvard College"
+      fallback_1: "a:has-text(\"Harvard College\")[href^=\"/wiki/Harvard_College\"]"
+      fallback_2: "tagName: a, text=\"Harvard College\", href^=\"/wiki/Harvard_College\""
+      fallback_3: "a:has-text(\"Harvard College\")"
+      fallback_xpath: "(//a[contains(text(), \"Harvard College\") and starts-with(@href, \"/wiki/Harvard_College\")])[1]"
+    timeout: 10000
+  - id: "step-19"
+    name: "Click New York City"
+    action: "click"
+    selectors:
+      primary: "text=New York City"
+      fallback_1: "a:has-text(\"New York City\")[href^=\"/wiki/New_York_City\"]"
+      fallback_2: "tagName: a, text=\"New York City\", href^=\"/wiki/New_York_City\""
+      fallback_3: "a:has-text(\"New York City\")"
+      fallback_xpath: "(//a[contains(text(), \"New York City\") and starts-with(@href, \"/wiki/New_York_City\")])[1]"
+    timeout: 15000
+  - id: "step-20"
+    name: "Wait for page to load (77ms)"
+    action: "wait"
+    duration: 77
+  - id: "step-21"
+    name: "Hover over New York Harbor"
+    action: "hover"
+    selectors:
+      primary: "text=New York Harbor"
+      fallback_1: "a:has-text(\"New York Harbor\")[href^=\"/wiki/New_York_Harbor\"]"
+      fallback_2: "tagName: a, text=\"New York Harbor\", href^=\"/wiki/New_York_Harbor\", title=\"New York Harbor\""
+      fallback_3: "a:has-text(\"New York Harbor\")"
+      fallback_xpath: "(//a[contains(text(), \"New York Harbor\") and starts-with(@href, \"/wiki/New_York_Harbor\") and @title=\"New York Harbor\"])[1]"
+    timeout: 10000
+evidence:
+  types:
+    - "screenshot"
